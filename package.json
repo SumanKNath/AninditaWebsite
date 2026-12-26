@@ -1,0 +1,10 @@
+{
+  "name": "anindita-music-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-static.js",
+    "test": "node --test api/test/*.test.js",
+    "test:browser": "python tests/browser_smoke.py"
+  }
+}

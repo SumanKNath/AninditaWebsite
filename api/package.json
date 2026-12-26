@@ -1,0 +1,15 @@
+{
+  "name": "anindita-contact-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/functions/*.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "func start",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/communication-email": "^1.0.0"
+  }
+}
