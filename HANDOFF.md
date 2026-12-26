@@ -4,7 +4,7 @@
 
 Read the **Current setup** section of README.md first; it supersedes earlier draft-form and two-course instructions below.
 
-The contact form now posts to an Azure managed Function at `/api/contact`, with Performance, Lessons, and Other fieldsets. Email recipient: `anindita.das@gmail.com`. Configure Azure Communication Services and a provisioned sender using server-side settings before expecting live sends. A static Python preview does not run the API. No Azure resources or DNS records have been created or changed.
+The contact form posts to an Azure managed Function at `/api/contact`, with Performance, Lessons, and Other fieldsets. Recipients: Performance → `performance@aninditamusic.com`, Lessons → `lesson@aninditamusic.com`, Other → `info@aninditamusic.com`. ImprovMX forwards these addresses; it does not supply outgoing email. The current sending integration is still Azure Communication Services and should be replaced for new deployments due to ACS Email retirement/onboarding restrictions. A static Python preview does not run the API.
 
 Confirmed offerings: Bengali and Hindi light music performances, solo or with musicians, at least 45 minutes; travel across USA and Canada. Three lesson options: Hindustani classical (beginner/intermediate), Bollywood, Bengali light music. Ages 6+, 30–45 minutes, online/in person in Redmond, WA, individual/groups up to four. Curricula are proposed outlines, not fixed promises.
 

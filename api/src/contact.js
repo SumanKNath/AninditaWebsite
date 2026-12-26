@@ -1,4 +1,8 @@
-const recipient = 'anindita.das@gmail.com';
+const recipients = {
+  performance: 'performance@aninditamusic.com',
+  lesson: 'lesson@aninditamusic.com',
+  other: 'info@aninditamusic.com',
+};
 const common = { name: 100, email: 200, phone: 40, message: 3000 };
 const fields = {
   performance: { eventType: 150, organisation: 150, date: 10, venue: 200, performanceFormat: 100, repertoire: 100, duration: 100, budget: 100 },
@@ -42,13 +46,14 @@ function buildEmail(data, senderAddress) {
   }
   return {
     senderAddress,
-    recipients: { to: [{ address: recipient }] },
+    recipients: { to: [{ address: recipients[data.type] }] },
     replyTo: [{ address: data.email, displayName: data.name }],
     content: { subject: `Website enquiry - ${typeLabel} - ${data.name}`, plainText: lines.join('\n\n') },
   };
 }
 
 async function handleContact(request, send, senderAddress) {
+  let recipient = recipients.other;
   const json = (request.headers.get('content-type') || '').includes('application/json');
   const respond = (status, body) => json
     ? { status, jsonBody: body, headers: { 'Cache-Control': 'no-store' } }
@@ -58,6 +63,7 @@ async function handleContact(request, send, senderAddress) {
     data = json ? await request.json() : Object.fromEntries(await request.formData());
     if (typeof data.website === 'string' && data.website.trim()) return respond(400, { error: 'Unable to send this enquiry.' });
     data = validate(data);
+    recipient = recipients[data.type];
   } catch {
     return respond(400, { error: 'Please check your enquiry type, name, email, message, and optional fields.' });
   }
