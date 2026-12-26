@@ -2,6 +2,8 @@
 
 ## Latest revision — December 2026
 
+The reusable deployment and email runbook is [DEPLOYMENT.md](DEPLOYMENT.md), including Azure subscription changes and the required two-step save for environment settings.
+
 Read the **Current setup** section of README.md first; it supersedes earlier draft-form and two-course instructions below.
 
 The contact form posts to an Azure managed Function at `/api/contact`, using Resend for outgoing email. Recipients: Performance → `performance@aninditamusic.com`, Lessons → `lesson@aninditamusic.com`, Other → `info@aninditamusic.com`. ImprovMX forwards these addresses. Configure `RESEND_API_KEY` and `CONTACT_SENDER_ADDRESS` in Azure and verify a sending subdomain in Resend; see README.md. Azure Communication Services is no longer used. A static Python preview does not run the API.

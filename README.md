@@ -1,5 +1,7 @@
 # Anindita Das — artist website
 
+For hosting, DNS, email configuration, troubleshooting, and moving to another Azure subscription, see [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Current setup — December 2026
 
 The static pages still need no installation or build: on Windows run `py -m http.server 4173 --bind 127.0.0.1` and open http://127.0.0.1:4173/.
