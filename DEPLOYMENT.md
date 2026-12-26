@@ -95,6 +95,8 @@ Change recipients in `api\src\contact.js`, matching tests and the fallback addre
 
 ## Validation and troubleshooting
 
+For a local page preview, run `py -m http.server 4173 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:4173/` (this does not run the contact API). For full contact-form testing, install the Azure Static Web Apps CLI and Azure Functions Core Tools v4, run `npm ci` in `api`, create an ignored `api\local.settings.json` with `Values` containing `FUNCTIONS_WORKER_RUNTIME: "node"`, `RESEND_API_KEY`, and `CONTACT_SENDER_ADDRESS`, then run `swa start . --api-location api` from the repository root and open the URL it prints.
+
 Before code deployment: `npm test`, `npm run build`; browser checks: `npm run test:browser` (Python Playwright/Chromium required). Run `npm ci` in `api` when restoring API dependencies. A Python static preview cannot run `/api/contact`.
 
 After deployment, test Performance, Teaching, and Other. Confirm Resend acceptance/delivery, ImprovMX forwarding, inbox arrival, and visitor Reply-To. An API success means provider acceptance, not guaranteed inbox delivery.
