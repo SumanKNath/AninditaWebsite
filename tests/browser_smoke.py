@@ -48,7 +48,7 @@ def run():
             assert page.locator('[data-enquiry-fields="lesson"]').is_visible()
             assert not page.locator('[data-enquiry-fields="performance"]').is_visible()
             sent = []
-            response = {"status": 503, "body": {"error": "Not configured"}}
+            response = {"status": 502, "body": {"error": "Provider failure"}}
 
             def api(route):
                 sent.append(json.loads(route.request.post_data))
@@ -61,8 +61,14 @@ def run():
             page.locator("#send-enquiry").click()
             page.wait_for_function("document.querySelector('#enquiry-status').textContent.includes('could not be sent')")
             assert page.locator('[name="message"]').input_value() == "Lesson enquiry"
+            assert "lesson@aninditamusic.com" in page.locator("#enquiry-status").inner_text()
+            assert page.locator("#enquiry-email").get_attribute("href") == "mailto:lesson@aninditamusic.com"
             assert sent[-1]["course"] == "bollywood"
             assert "venue" not in sent[-1]
+            response.update(status=503, body={"error": "Not configured"})
+            page.locator("#send-enquiry").click()
+            page.wait_for_function("document.querySelector('#enquiry-status').textContent.includes('not configured yet')")
+            assert page.locator('[name="message"]').input_value() == "Lesson enquiry"
             response.update(status=200, body={"ok": True})
             page.locator("#send-enquiry").click()
             page.wait_for_function("document.querySelector('#enquiry-status').textContent.includes('has been sent')")

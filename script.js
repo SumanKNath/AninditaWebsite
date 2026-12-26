@@ -10,8 +10,16 @@ if (['lesson', 'performance', 'other'].includes(requestedType)) typeSelect.value
 if (['classical', 'bollywood', 'bengali', 'guidance'].includes(requestedCourse)) courseSelect.value = requestedCourse;
 const status = document.querySelector('#enquiry-status');
 const submit = document.querySelector('#send-enquiry');
+const enquiryRecipients = {
+  performance: 'performance@aninditamusic.com',
+  lesson: 'lesson@aninditamusic.com',
+  other: 'info@aninditamusic.com',
+};
 function updateEnquiryType() {
   const type = typeSelect.value;
+  const emailLink = document.querySelector('#enquiry-email');
+  emailLink.href = `mailto:${enquiryRecipients[type]}`;
+  emailLink.textContent = enquiryRecipients[type];
   enquiryForm.querySelectorAll('[data-enquiry-fields]').forEach(fieldset => {
     fieldset.hidden = fieldset.dataset.enquiryFields !== type;
     fieldset.disabled = fieldset.hidden;
@@ -33,6 +41,7 @@ enquiryForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
   const data = Object.fromEntries(new FormData(enquiryForm));
+  const recipient = enquiryRecipients[data.type];
   submit.disabled = true;
   typeSelect.disabled = true;
   submit.textContent = 'Sending...';
@@ -47,15 +56,19 @@ enquiryForm.addEventListener('submit', async event => {
       signal: controller.signal,
     });
     const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error(result.error || 'Email delivery is unavailable.');
+    if (response.status === 503) {
+      status.textContent = `Online sending is not configured yet. Your entries are preserved. Please email ${recipient} directly.`;
+      return;
+    }
+    if (!response.ok || !result.ok) throw new Error('Email delivery is unavailable.');
     enquiryForm.reset();
     typeSelect.value = data.type;
     updateEnquiryType();
     status.textContent = 'Your enquiry has been sent to Anindita. Thank you for getting in touch.';
   } catch (error) {
     status.textContent = error.name === 'AbortError'
-      ? 'Delivery could not be confirmed. Your entries are preserved. Please email anindita.das@gmail.com rather than resending immediately.'
-      : 'Your enquiry could not be sent. Your entries are preserved. Please try again or email anindita.das@gmail.com.';
+      ? `Delivery could not be confirmed. Your entries are preserved. Please email ${recipient} rather than resending immediately.`
+      : `Your enquiry could not be sent. Your entries are preserved. Please try again or email ${recipient}.`;
   } finally {
     clearTimeout(timeout);
     submit.disabled = false;
