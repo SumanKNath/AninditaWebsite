@@ -1,4 +1,52 @@
+function initializeGallery() {
+  const gallery = document.querySelector('.gallery');
+  const viewer = document.querySelector('#gallery-viewer');
+  if (!gallery || !viewer) return;
+  const photos = [...gallery.querySelectorAll('.gallery-photo')];
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  const count = viewer.querySelector('[data-photo-count]');
+  let selected = 0;
+  let opener;
+  function displayPhoto(index) {
+    selected = (index + photos.length) % photos.length;
+    const source = photos[selected].querySelector('img');
+    image.src = source.src;
+    image.alt = source.alt;
+    caption.textContent = source.alt;
+    count.textContent = `Photo ${selected + 1} of ${photos.length}`;
+  }
+  gallery.addEventListener('click', event => {
+    const photo = event.target.closest('.gallery-photo');
+    if (!photo || !gallery.contains(photo)) return;
+    event.preventDefault();
+    opener = photo;
+    displayPhoto(photos.indexOf(photo));
+    viewer.showModal();
+  });
+  viewer.querySelector('[data-photo-close]').addEventListener('click', () => viewer.close());
+  viewer.querySelector('[data-photo-prev]').addEventListener('click', () => displayPhoto(selected - 1));
+  viewer.querySelector('[data-photo-next]').addEventListener('click', () => displayPhoto(selected + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      displayPhoto(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) {
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    }
+  });
+  viewer.addEventListener('close', () => {
+    image.removeAttribute('src');
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+}
+
 function initializePage() {
+initializeGallery();
 const enquiryForm = document.querySelector('#enquiry-form');
 if (enquiryForm) {
 const typeSelect = document.querySelector('#enquiry-type');
@@ -80,7 +128,7 @@ enquiryForm.addEventListener('submit', async event => {
   const currentPage = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.header-inner nav a').forEach(link => {
     const destination = new URL(link.href).pathname.split('/').pop();
-    const active = destination === currentPage || currentPage.startsWith('curriculum-') && destination === 'teaching.html' || currentPage === 'gallery.html' && destination === 'performances.html';
+    const active = destination === currentPage || currentPage.startsWith('curriculum-') && destination === 'teaching.html';
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
@@ -130,7 +178,7 @@ document.addEventListener('click', event => {
   showPlayer(true);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !playerPanel.hidden) showPlayer(false);
+  if (event.key === 'Escape' && !playerPanel.hidden && !document.querySelector('#gallery-viewer')?.open) showPlayer(false);
 });
 
 // Real HTML pages remain directly accessible. Enhanced navigation keeps music
