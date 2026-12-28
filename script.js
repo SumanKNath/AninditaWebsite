@@ -7,7 +7,9 @@ const params = new URLSearchParams(window.location.search);
 const requestedType = params.get('type');
 const requestedCourse = params.get('course') === 'hybrid' ? 'bengali' : params.get('course');
 if (['lesson', 'performance', 'other'].includes(requestedType)) typeSelect.value = requestedType;
-if (['classical', 'bollywood', 'bengali', 'guidance'].includes(requestedCourse)) courseSelect.value = requestedCourse;
+if (['classical', 'bengali', 'other'].includes(requestedCourse)) courseSelect.value = requestedCourse;
+courseSelect.required = true;
+document.querySelector('#age-group').required = true;
 const status = document.querySelector('#enquiry-status');
 const submit = document.querySelector('#send-enquiry');
 const enquiryRecipients = {
@@ -25,9 +27,14 @@ function updateEnquiryType() {
     fieldset.disabled = fieldset.hidden;
   });
   document.querySelector('#message-label').textContent = {
-    performance: 'Tell us about your event',
-    lesson: 'Learning goals and any questions',
-    other: 'Your message',
+    performance: 'Event details',
+    lesson: 'Lesson enquiry',
+    other: 'Message',
+  }[type];
+  enquiryForm.elements.message.placeholder = {
+    performance: 'Include the date and location if known.',
+    lesson: 'Tell us about your singing experience and what you would like to learn.',
+    other: 'How can Anindita help?',
   }[type];
   const url = new URL(location.href);
   url.searchParams.set('type', type);
@@ -64,7 +71,7 @@ enquiryForm.addEventListener('submit', async event => {
     enquiryForm.reset();
     typeSelect.value = data.type;
     updateEnquiryType();
-    status.textContent = 'Your enquiry has been sent to Anindita. Thank you for getting in touch.';
+    status.textContent = 'Your enquiry has been sent.';
   } catch (error) {
     status.textContent = error.name === 'AbortError'
       ? `Delivery could not be confirmed. Your entries are preserved. Please email ${recipient} rather than resending immediately.`
@@ -80,7 +87,7 @@ enquiryForm.addEventListener('submit', async event => {
   const currentPage = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.header-inner nav a').forEach(link => {
     const destination = new URL(link.href).pathname.split('/').pop();
-    const active = destination === currentPage || currentPage.startsWith('curriculum-') && destination === 'teaching.html' || currentPage === 'gallery.html' && destination === 'performances.html';
+    const active = destination === currentPage || currentPage.startsWith('curriculum-') && destination === 'teaching.html';
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });

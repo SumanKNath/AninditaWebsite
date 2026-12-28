@@ -14,11 +14,12 @@ const labels = {
   eventType: 'Event type', organisation: 'Organisation', date: 'Event date',
   venue: 'City / venue', performanceFormat: 'Performance format', repertoire: 'Repertoire',
   duration: 'Duration', budget: 'Budget', course: 'Course interest', experience: 'Experience',
-  ageGroup: 'Student age group', guardian: 'Parent / guardian', lessonMode: 'Lesson location',
+  ageGroup: 'Student age group', guardian: 'Parent / guardian', lessonMode: 'Class format',
   lessonFormat: 'Lesson format', location: 'Location / time zone', availability: 'Availability',
   subject: 'Subject',
 };
-const courses = { classical: 'Hindustani classical vocal', bollywood: 'Bollywood vocal training', bengali: 'Bengali light music vocal', guidance: 'Help me choose' };
+const courses = { classical: 'Hindustani classical vocal', bengali: 'Bengali light music vocal', other: 'Other' };
+const lessonModes = { 'in-person': 'In-person (Redmond, WA)', online: 'Online' };
 
 function validate(data) {
   if (!data || typeof data !== 'object' || typeof data.type !== 'string' || !Object.hasOwn(fields, data.type)) throw new Error('Choose an enquiry type.');
@@ -30,7 +31,9 @@ function validate(data) {
   }
   if (!clean.name || !clean.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) throw new Error('Enter your name, a valid email, and a message.');
   if (/[\r\n]/.test(clean.name)) throw new Error('Invalid name.');
-  if (clean.type === 'lesson' && clean.course && !Object.hasOwn(courses, clean.course)) throw new Error('Choose a lesson option.');
+  if (clean.type === 'lesson' && !Object.hasOwn(courses, clean.course)) throw new Error('Choose a lesson option.');
+  if (clean.type === 'lesson' && !['6-12', '12-18', '18+'].includes(clean.ageGroup)) throw new Error('Choose a student age group.');
+  if (clean.type === 'lesson' && clean.lessonMode && !Object.hasOwn(lessonModes, clean.lessonMode)) throw new Error('Choose a class format.');
   if (clean.date) {
     const date = new Date(clean.date);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(clean.date) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== clean.date) throw new Error('Enter a valid event date.');
@@ -42,7 +45,7 @@ function buildEmail(data, senderAddress) {
   const typeLabel = { performance: 'Performance', lesson: 'Lessons', other: 'Other' }[data.type];
   const lines = [`Website enquiry: ${typeLabel}`, ''];
   for (const [key, value] of Object.entries(data)) {
-    if (key !== 'type' && value) lines.push(`${labels[key]}: ${key === 'course' ? courses[value] : value}`);
+    if (key !== 'type' && value) lines.push(`${labels[key]}: ${key === 'course' ? courses[value] : key === 'lessonMode' ? lessonModes[value] : value}`);
   }
   return {
     senderAddress,
@@ -65,7 +68,7 @@ async function handleContact(request, send, senderAddress) {
     data = validate(data);
     recipient = recipients[data.type];
   } catch {
-    return respond(400, { error: 'Please check your enquiry type, name, email, message, and optional fields.' });
+    return respond(400, { error: 'Please check your enquiry type, name, email, message, and lesson details (including student age group).' });
   }
   if (!senderAddress || !send) return respond(503, { error: 'Email delivery is not configured yet. Please email Anindita directly.' });
   try {

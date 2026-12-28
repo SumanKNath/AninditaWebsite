@@ -6,11 +6,11 @@ For hosting, DNS, email configuration, troubleshooting, and moving to another Az
 
 The static pages still need no installation or build: on Windows run `py -m http.server 4173 --bind 127.0.0.1` and open http://127.0.0.1:4173/.
 
-Navigation is Home, About, Music, Performances, Teaching, and Contact. Gallery remains linked from Performances and every footer. The homepage cover, photographs, biography, approved videos, and persistent player are retained.
+Navigation is Home, About, Music, Performances, Gallery, Teaching, and Contact. Music retains the URL `music.html`. Home has only a one-sentence About introduction; the biography stays on About. Gallery is a top-level tab and remains linked from every footer; the duplicate photo preview on Performances is removed. The homepage cover, photographs, approved videos, and persistent player are retained.
 
-Performances: Bengali and Hindi light music, solo or with musicians, minimum 45 minutes, travel across the USA and Canada. Teaching: Hindustani classical for beginner/intermediate students, Bollywood vocal training, and Bengali light music vocal training. Ages 6+, online or in Redmond, WA, individual or groups of up to four, 30–45 minutes per lesson. Learning outlines remain proposals.
+Performances: Bengali and Hindi light music, solo or with musicians, minimum 45 minutes, travel across the USA and Canada. Teaching: Hindustani classical for beginner/intermediate students and Bengali light music with classical foundations, Tagore songs, Nazrul Geeti and folk; vocal training emphasizes expression and confidence. Ages 6+, online or in Redmond, WA, individual or groups of up to four, 30 minutes–1 hour per lesson. Learning outlines remain proposals. Expandable outlines now sit within the two Teaching course cards; the original curriculum pages remain accessible for existing links.
 
-Contact offers Performance, Lessons, and Other, with conditional fields and type-specific direct email fallback. It posts to `/api/contact`; a Python static preview cannot send email. Success is displayed only after Resend confirms acceptance. Acceptance does not guarantee inbox placement.
+Contact uses enquiry type, name, email, and message, plus lesson-interest and required student-age-group selectors for teaching enquiries. Lesson interests are Hindustani classical, Bengali light music, or Other; an optional class-format selector offers in-person (Redmond, WA) or online; age groups are 6-12, 12-18, and 18+. Optional details belong in the message; direct email fallback follows the enquiry type. It posts to `/api/contact`; a Python static preview cannot send email. Success is displayed only after Resend confirms acceptance. Acceptance does not guarantee inbox placement.
 
 ### Azure hosting and email
 

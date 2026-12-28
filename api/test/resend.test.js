@@ -24,7 +24,7 @@ test('Resend receives verified sender, routed aliases, visitor Reply-To, and pla
     });
     const req = new Request('https://aninditamusic.com/api/contact', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, name: 'Visitor', email: 'visitor@example.com', message: 'Test enquiry' }),
+      body: JSON.stringify({ type, name: 'Visitor', email: 'visitor@example.com', message: 'Test enquiry', course: 'classical', ageGroup: '18+' }),
     });
     assert.equal((await handleContact(req, send, 'website@mail.aninditamusic.com')).status, 200);
   }

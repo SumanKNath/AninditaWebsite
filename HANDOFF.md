@@ -4,13 +4,15 @@
 
 The reusable deployment and email runbook is [DEPLOYMENT.md](DEPLOYMENT.md), including Azure subscription changes and the required two-step save for environment settings.
 
+Public copy is concise and slogans have been removed. Contact has four inputs (type, name, email, message), plus lesson interest (without Bollywood), required student age group (6-12, 12-18, 18+), and optional class format (in-person in Redmond, WA, or online) for teaching. Lessons last 30 minutes to one hour.
+
 Read the **Current setup** section of README.md first; it supersedes earlier draft-form and two-course instructions below.
 
 The contact form posts to an Azure managed Function at `/api/contact`, using Resend for outgoing email. Recipients: Performance → `performance@aninditamusic.com`, Lessons → `lesson@aninditamusic.com`, Other → `info@aninditamusic.com`. ImprovMX forwards these addresses. Configure `RESEND_API_KEY` and `CONTACT_SENDER_ADDRESS` in Azure and verify a sending subdomain in Resend; see README.md. Azure Communication Services is no longer used. A static Python preview does not run the API.
 
-Confirmed offerings: Bengali and Hindi light music performances, solo or with musicians, at least 45 minutes; travel across USA and Canada. Three lesson options: Hindustani classical (beginner/intermediate), Bollywood, Bengali light music. Ages 6+, 30–45 minutes, online/in person in Redmond, WA, individual/groups up to four. Curricula are proposed outlines, not fixed promises.
+Confirmed offerings: Bengali and Hindi light music performances, solo or with musicians, at least 45 minutes; travel across USA and Canada. Two lesson options: Hindustani classical (beginner/intermediate) and Bengali light music with classical foundations, Tagore songs, Nazrul Geeti and folk; vocal training emphasizes expression and confidence. Ages 6+, 30 minutes–1 hour, online/in person in Redmond, WA, individual/groups up to four. Curricula are proposed outlines, not fixed promises. Expandable outlines now sit within the two Teaching course cards; the original curriculum pages remain accessible for existing links.
 
-Navigation: Home, About, Music, Performances, Teaching, Contact. Gallery is available from Performances and the footer. The former hybrid curriculum URL is retained for Bengali light music; old `course=hybrid` links map to Bengali. A Bollywood outline is added. The original artist cover and player behavior are retained.
+Navigation: Home, About, Music, Performances, Gallery, Teaching, Contact. Music uses `music.html`; the full biography is on About, with only a one-sentence introduction/link on Home. Gallery is a top-level tab and remains linked from the footer; Performances no longer repeats the photo preview. The former hybrid curriculum URL is retained for Bengali light music; old `course=hybrid` links map to Bengali. A Bollywood outline is added. The original artist cover and player behavior are retained.
 
 ## Previous handoff (historical)
 
